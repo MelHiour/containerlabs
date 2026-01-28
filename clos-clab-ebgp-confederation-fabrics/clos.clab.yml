@@ -1,0 +1,410 @@
+name: clos-fabrics
+
+topology:
+  nodes:
+    # Fabric 1 - Confederation AS 65000
+    # Tier 1 (Leaf) switches in POD1
+    f1-p1-t1-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p1-t1-r1/daemons:/etc/frr/daemons
+        - fabric1/p1-t1-r1/frr.conf:/etc/frr/frr.conf
+    f1-p1-t1-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p1-t1-r2/daemons:/etc/frr/daemons
+        - fabric1/p1-t1-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 1 (Leaf) switches in POD2
+    f1-p2-t1-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p2-t1-r1/daemons:/etc/frr/daemons
+        - fabric1/p2-t1-r1/frr.conf:/etc/frr/frr.conf
+    f1-p2-t1-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p2-t1-r2/daemons:/etc/frr/daemons
+        - fabric1/p2-t1-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 1 (Leaf) switches in POD3
+    f1-p3-t1-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p3-t1-r1/daemons:/etc/frr/daemons
+        - fabric1/p3-t1-r1/frr.conf:/etc/frr/frr.conf
+    f1-p3-t1-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p3-t1-r2/daemons:/etc/frr/daemons
+        - fabric1/p3-t1-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 2 (Aggregation) switches in POD1
+    f1-p1-t2-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p1-t2-r1/daemons:/etc/frr/daemons
+        - fabric1/p1-t2-r1/frr.conf:/etc/frr/frr.conf
+    f1-p1-t2-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p1-t2-r2/daemons:/etc/frr/daemons
+        - fabric1/p1-t2-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 2 (Aggregation) switches in POD2
+    f1-p2-t2-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p2-t2-r1/daemons:/etc/frr/daemons
+        - fabric1/p2-t2-r1/frr.conf:/etc/frr/frr.conf
+    f1-p2-t2-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p2-t2-r2/daemons:/etc/frr/daemons
+        - fabric1/p2-t2-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 2 (Aggregation) switches in POD3
+    f1-p3-t2-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p3-t2-r1/daemons:/etc/frr/daemons
+        - fabric1/p3-t2-r1/frr.conf:/etc/frr/frr.conf
+    f1-p3-t2-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p3-t2-r2/daemons:/etc/frr/daemons
+        - fabric1/p3-t2-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 3 (Spine) switches - Column 1
+    f1-c1-t3-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/c1-t3-r1/daemons:/etc/frr/daemons
+        - fabric1/c1-t3-r1/frr.conf:/etc/frr/frr.conf
+    f1-c1-t3-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/c1-t3-r2/daemons:/etc/frr/daemons
+        - fabric1/c1-t3-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 3 (Spine) switches - Column 2
+    f1-c2-t3-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/c2-t3-r1/daemons:/etc/frr/daemons
+        - fabric1/c2-t3-r1/frr.conf:/etc/frr/frr.conf
+    f1-c2-t3-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/c2-t3-r2/daemons:/etc/frr/daemons
+        - fabric1/c2-t3-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 1 (Leaf) switches in POD4
+    f1-p4-t1-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p4-t1-r1/daemons:/etc/frr/daemons
+        - fabric1/p4-t1-r1/frr.conf:/etc/frr/frr.conf
+    f1-p4-t1-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p4-t1-r2/daemons:/etc/frr/daemons
+        - fabric1/p4-t1-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 2 (Aggregation) switches in POD4
+    f1-p4-t2-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p4-t2-r1/daemons:/etc/frr/daemons
+        - fabric1/p4-t2-r1/frr.conf:/etc/frr/frr.conf
+    f1-p4-t2-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric1/p4-t2-r2/daemons:/etc/frr/daemons
+        - fabric1/p4-t2-r2/frr.conf:/etc/frr/frr.conf
+
+    # Fabric 2 - Confederation AS 65001
+    # Tier 1 (Leaf) switches in POD1
+    f2-p1-t1-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p1-t1-r1/daemons:/etc/frr/daemons
+        - fabric2/p1-t1-r1/frr.conf:/etc/frr/frr.conf
+    f2-p1-t1-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p1-t1-r2/daemons:/etc/frr/daemons
+        - fabric2/p1-t1-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 1 (Leaf) switches in POD2
+    f2-p2-t1-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p2-t1-r1/daemons:/etc/frr/daemons
+        - fabric2/p2-t1-r1/frr.conf:/etc/frr/frr.conf
+    f2-p2-t1-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p2-t1-r2/daemons:/etc/frr/daemons
+        - fabric2/p2-t1-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 1 (Leaf) switches in POD3
+    f2-p3-t1-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p3-t1-r1/daemons:/etc/frr/daemons
+        - fabric2/p3-t1-r1/frr.conf:/etc/frr/frr.conf
+    f2-p3-t1-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p3-t1-r2/daemons:/etc/frr/daemons
+        - fabric2/p3-t1-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 2 (Aggregation) switches in POD1
+    f2-p1-t2-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p1-t2-r1/daemons:/etc/frr/daemons
+        - fabric2/p1-t2-r1/frr.conf:/etc/frr/frr.conf
+    f2-p1-t2-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p1-t2-r2/daemons:/etc/frr/daemons
+        - fabric2/p1-t2-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 2 (Aggregation) switches in POD2
+    f2-p2-t2-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p2-t2-r1/daemons:/etc/frr/daemons
+        - fabric2/p2-t2-r1/frr.conf:/etc/frr/frr.conf
+    f2-p2-t2-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p2-t2-r2/daemons:/etc/frr/daemons
+        - fabric2/p2-t2-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 2 (Aggregation) switches in POD3
+    f2-p3-t2-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p3-t2-r1/daemons:/etc/frr/daemons
+        - fabric2/p3-t2-r1/frr.conf:/etc/frr/frr.conf
+    f2-p3-t2-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p3-t2-r2/daemons:/etc/frr/daemons
+        - fabric2/p3-t2-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 3 (Spine) switches - Column 1
+    f2-c1-t3-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/c1-t3-r1/daemons:/etc/frr/daemons
+        - fabric2/c1-t3-r1/frr.conf:/etc/frr/frr.conf
+    f2-c1-t3-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/c1-t3-r2/daemons:/etc/frr/daemons
+        - fabric2/c1-t3-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 3 (Spine) switches - Column 2
+    f2-c2-t3-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/c2-t3-r1/daemons:/etc/frr/daemons
+        - fabric2/c2-t3-r1/frr.conf:/etc/frr/frr.conf
+    f2-c2-t3-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/c2-t3-r2/daemons:/etc/frr/daemons
+        - fabric2/c2-t3-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 1 (Leaf) switches in POD4
+    f2-p4-t1-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p4-t1-r1/daemons:/etc/frr/daemons
+        - fabric2/p4-t1-r1/frr.conf:/etc/frr/frr.conf
+    f2-p4-t1-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p4-t1-r2/daemons:/etc/frr/daemons
+        - fabric2/p4-t1-r2/frr.conf:/etc/frr/frr.conf
+    
+    # Tier 2 (Aggregation) switches in POD4
+    f2-p4-t2-r1:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p4-t2-r1/daemons:/etc/frr/daemons
+        - fabric2/p4-t2-r1/frr.conf:/etc/frr/frr.conf
+    f2-p4-t2-r2:
+      kind: linux
+      image: frrouting/frr:v7.5.1
+      binds:
+        - fabric2/p4-t2-r2/daemons:/etc/frr/daemons
+        - fabric2/p4-t2-r2/frr.conf:/etc/frr/frr.conf
+
+  links:
+    # Fabric 1 - Internal Links
+    # POD1: T1 to T2 connections
+    - endpoints: ["f1-p1-t1-r1:eth1", "f1-p1-t2-r1:eth1"]
+    - endpoints: ["f1-p1-t1-r1:eth2", "f1-p1-t2-r2:eth1"]
+    - endpoints: ["f1-p1-t1-r2:eth1", "f1-p1-t2-r1:eth2"]
+    - endpoints: ["f1-p1-t1-r2:eth2", "f1-p1-t2-r2:eth2"]
+    
+    # POD2: T1 to T2 connections
+    - endpoints: ["f1-p2-t1-r1:eth1", "f1-p2-t2-r1:eth1"]
+    - endpoints: ["f1-p2-t1-r1:eth2", "f1-p2-t2-r2:eth1"]
+    - endpoints: ["f1-p2-t1-r2:eth1", "f1-p2-t2-r1:eth2"]
+    - endpoints: ["f1-p2-t1-r2:eth2", "f1-p2-t2-r2:eth2"]
+    
+    # POD3: T1 to T2 connections
+    - endpoints: ["f1-p3-t1-r1:eth1", "f1-p3-t2-r1:eth1"]
+    - endpoints: ["f1-p3-t1-r1:eth2", "f1-p3-t2-r2:eth1"]
+    - endpoints: ["f1-p3-t1-r2:eth1", "f1-p3-t2-r1:eth2"]
+    - endpoints: ["f1-p3-t1-r2:eth2", "f1-p3-t2-r2:eth2"]
+    
+    # POD1: T2-r1 to Column 1 T3 connections
+    - endpoints: ["f1-p1-t2-r1:eth3", "f1-c1-t3-r1:eth1"]
+    - endpoints: ["f1-p1-t2-r1:eth4", "f1-c1-t3-r2:eth1"]
+    
+    # POD1: T2-r2 to Column 2 T3 connections
+    - endpoints: ["f1-p1-t2-r2:eth3", "f1-c2-t3-r1:eth1"]
+    - endpoints: ["f1-p1-t2-r2:eth4", "f1-c2-t3-r2:eth1"]
+    
+    # POD2: T2-r1 to Column 1 T3 connections
+    - endpoints: ["f1-p2-t2-r1:eth3", "f1-c1-t3-r1:eth2"]
+    - endpoints: ["f1-p2-t2-r1:eth4", "f1-c1-t3-r2:eth2"]
+    
+    # POD2: T2-r2 to Column 2 T3 connections
+    - endpoints: ["f1-p2-t2-r2:eth3", "f1-c2-t3-r1:eth2"]
+    - endpoints: ["f1-p2-t2-r2:eth4", "f1-c2-t3-r2:eth2"]
+    
+    # POD3: T2-r1 to Column 1 T3 connections
+    - endpoints: ["f1-p3-t2-r1:eth3", "f1-c1-t3-r1:eth3"]
+    - endpoints: ["f1-p3-t2-r1:eth4", "f1-c1-t3-r2:eth3"]
+    
+    # POD3: T2-r2 to Column 2 T3 connections
+    - endpoints: ["f1-p3-t2-r2:eth3", "f1-c2-t3-r1:eth3"]
+    - endpoints: ["f1-p3-t2-r2:eth4", "f1-c2-t3-r2:eth3"]
+
+    # Fabric 2 - Internal Links
+    # POD1: T1 to T2 connections
+    - endpoints: ["f2-p1-t1-r1:eth1", "f2-p1-t2-r1:eth1"]
+    - endpoints: ["f2-p1-t1-r1:eth2", "f2-p1-t2-r2:eth1"]
+    - endpoints: ["f2-p1-t1-r2:eth1", "f2-p1-t2-r1:eth2"]
+    - endpoints: ["f2-p1-t1-r2:eth2", "f2-p1-t2-r2:eth2"]
+    
+    # POD2: T1 to T2 connections
+    - endpoints: ["f2-p2-t1-r1:eth1", "f2-p2-t2-r1:eth1"]
+    - endpoints: ["f2-p2-t1-r1:eth2", "f2-p2-t2-r2:eth1"]
+    - endpoints: ["f2-p2-t1-r2:eth1", "f2-p2-t2-r1:eth2"]
+    - endpoints: ["f2-p2-t1-r2:eth2", "f2-p2-t2-r2:eth2"]
+    
+    # POD3: T1 to T2 connections
+    - endpoints: ["f2-p3-t1-r1:eth1", "f2-p3-t2-r1:eth1"]
+    - endpoints: ["f2-p3-t1-r1:eth2", "f2-p3-t2-r2:eth1"]
+    - endpoints: ["f2-p3-t1-r2:eth1", "f2-p3-t2-r1:eth2"]
+    - endpoints: ["f2-p3-t1-r2:eth2", "f2-p3-t2-r2:eth2"]
+    
+    # POD1: T2-r1 to Column 1 T3 connections
+    - endpoints: ["f2-p1-t2-r1:eth3", "f2-c1-t3-r1:eth1"]
+    - endpoints: ["f2-p1-t2-r1:eth4", "f2-c1-t3-r2:eth1"]
+    
+    # POD1: T2-r2 to Column 2 T3 connections
+    - endpoints: ["f2-p1-t2-r2:eth3", "f2-c2-t3-r1:eth1"]
+    - endpoints: ["f2-p1-t2-r2:eth4", "f2-c2-t3-r2:eth1"]
+    
+    # POD2: T2-r1 to Column 1 T3 connections
+    - endpoints: ["f2-p2-t2-r1:eth3", "f2-c1-t3-r1:eth2"]
+    - endpoints: ["f2-p2-t2-r1:eth4", "f2-c1-t3-r2:eth2"]
+    
+    # POD2: T2-r2 to Column 2 T3 connections
+    - endpoints: ["f2-p2-t2-r2:eth3", "f2-c2-t3-r1:eth2"]
+    - endpoints: ["f2-p2-t2-r2:eth4", "f2-c2-t3-r2:eth2"]
+    
+    # POD3: T2-r1 to Column 1 T3 connections
+    - endpoints: ["f2-p3-t2-r1:eth3", "f2-c1-t3-r1:eth3"]
+    - endpoints: ["f2-p3-t2-r1:eth4", "f2-c1-t3-r2:eth3"]
+    
+    # POD3: T2-r2 to Column 2 T3 connections
+    - endpoints: ["f2-p3-t2-r2:eth3", "f2-c2-t3-r1:eth3"]
+    - endpoints: ["f2-p3-t2-r2:eth4", "f2-c2-t3-r2:eth3"]
+    
+    # Fabric 1 - POD4 Internal Links
+    # POD4: T1 to T2 connections
+    - endpoints: ["f1-p4-t1-r1:eth1", "f1-p4-t2-r1:eth1"]
+    - endpoints: ["f1-p4-t1-r1:eth2", "f1-p4-t2-r2:eth1"]
+    - endpoints: ["f1-p4-t1-r2:eth1", "f1-p4-t2-r1:eth2"]
+    - endpoints: ["f1-p4-t1-r2:eth2", "f1-p4-t2-r2:eth2"]
+    
+    # POD4: T2-r1 to Column 1 T3 connections
+    - endpoints: ["f1-p4-t2-r1:eth3", "f1-c1-t3-r1:eth4"]
+    - endpoints: ["f1-p4-t2-r1:eth4", "f1-c1-t3-r2:eth4"]
+    
+    # POD4: T2-r2 to Column 2 T3 connections
+    - endpoints: ["f1-p4-t2-r2:eth3", "f1-c2-t3-r1:eth4"]
+    - endpoints: ["f1-p4-t2-r2:eth4", "f1-c2-t3-r2:eth4"]
+    
+    # Fabric 2 - POD4 Internal Links
+    # POD4: T1 to T2 connections
+    - endpoints: ["f2-p4-t1-r1:eth1", "f2-p4-t2-r1:eth1"]
+    - endpoints: ["f2-p4-t1-r1:eth2", "f2-p4-t2-r2:eth1"]
+    - endpoints: ["f2-p4-t1-r2:eth1", "f2-p4-t2-r1:eth2"]
+    - endpoints: ["f2-p4-t1-r2:eth2", "f2-p4-t2-r2:eth2"]
+    
+    # POD4: T2-r1 to Column 1 T3 connections
+    - endpoints: ["f2-p4-t2-r1:eth3", "f2-c1-t3-r1:eth4"]
+    - endpoints: ["f2-p4-t2-r1:eth4", "f2-c1-t3-r2:eth4"]
+    
+    # POD4: T2-r2 to Column 2 T3 connections
+    - endpoints: ["f2-p4-t2-r2:eth3", "f2-c2-t3-r1:eth4"]
+    - endpoints: ["f2-p4-t2-r2:eth4", "f2-c2-t3-r2:eth4"]
+
+    # Inter-Fabric Links - Connecting POD3 T1 routers between fabrics
+    - endpoints: ["f1-p3-t1-r1:eth3", "f2-p3-t1-r1:eth3"]
+    - endpoints: ["f1-p3-t1-r2:eth3", "f2-p3-t1-r2:eth3"]
+    
+    # Inter-Fabric Links - Connecting POD4 T1 routers between fabrics
+    - endpoints: ["f1-p4-t1-r1:eth3", "f2-p4-t1-r1:eth3"]
+    - endpoints: ["f1-p4-t1-r2:eth3", "f2-p4-t1-r2:eth3"]
